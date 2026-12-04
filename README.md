@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/freellmapi-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=freellmapi-server)
 
-FreeLLMAPI puts the free tiers of many LLM providers behind one OpenAI-compatible `/v1` endpoint. You add your own provider keys, and its router picks an available model for each request and falls over to the next one when a provider hits its limit. This template runs it on Railway with your login created in advance and a volume that keeps your data across redeploys.
+[FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) puts the free tiers of many LLM providers behind one OpenAI-compatible `/v1` endpoint. You add your own provider keys, and its router picks an available model for each request and falls over to the next one when a provider hits its limit. This template runs it on Railway with your login created in advance and a volume that keeps your data across redeploys.
 
 This is a community template, not made or supported by the FreeLLMAPI project.
 

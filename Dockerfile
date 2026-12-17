@@ -1,1 +1,1 @@
-FROM ghcr.io/tashfeenahmed/freellmapi:v0.16.68
+FROM ghcr.io/tashfeenahmed/freellmapi:v0.16.75

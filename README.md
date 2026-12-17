@@ -34,6 +34,7 @@ After deploying, open the service's domain and sign in. Add provider keys on the
 
 - **Tested from Railway:** Groq, Cerebras, Gemini, OpenRouter, Mistral, Cohere, GitHub Models, Hugging Face and others answered from a Railway service without blocking it, though that test had no real keys for most of them. Real completions came back through the router on keyless routes, including Kilo.
 - **Keyless routes:** a few providers work with no key but limit by IP address, and on a cloud host you may share that address with other services, so those limits can run out quickly. Your own keys avoid that.
+- **Client addresses:** Railway puts two proxies in front of the app, its edge and an internal hop, so `TRUST_PROXY` is `2`. Deploys made before December 2026 have `1`, which makes the per-IP rate limits and the request log see Railway's edge address instead of the caller's, so one busy client can use up the limit for everyone. Set `TRUST_PROXY=2` on the service to fix it.
 - **Keep `ENCRYPTION_KEY`:** it decrypts your stored provider keys. If it changes, you have to add them all again.
 - **Login variables:** `ADMIN_EMAIL` and `ADMIN_PASSWORD` apply only while no account exists. Later edits to them do nothing, and the log says so on each boot. Change your password in the dashboard, or use the one-time reset code it prints to the deploy logs.
 - **Same image as upstream:** the Dockerfile is one pinned `FROM` line on upstream's image, with no changes.

@@ -37,7 +37,8 @@ After deploying, open the service's domain and sign in. Add provider keys on the
 - **Client addresses:** Railway puts two proxies in front of the app, its edge and an internal hop, so `TRUST_PROXY` is `2`. Deploys made before December 2026 have `1`, which makes the per-IP rate limits and the request log see Railway's edge address instead of the caller's, so one busy client can use up the limit for everyone. Set `TRUST_PROXY=2` on the service to fix it.
 - **Keep `ENCRYPTION_KEY`:** it decrypts your stored provider keys. If it changes, you have to add them all again.
 - **Login variables:** `ADMIN_EMAIL` and `ADMIN_PASSWORD` apply only while no account exists. Later edits to them do nothing, and the log says so on each boot. Change your password in the dashboard, or use the one-time reset code it prints to the deploy logs.
-- **Same image as upstream:** the Dockerfile is one pinned `FROM` line on upstream's image, with no changes.
+- **If a login value can't be used:** a password under 8 characters, an `ADMIN_EMAIL` that isn't an email address or an `ENCRYPTION_KEY` that isn't 64 hex characters would stop the app at its first start. This template starts it anyway with a working value and prints the login to use in the deploy logs, on lines starting `[railway]`. A generated key stays on the volume.
+- **Upstream's image:** the Dockerfile adds one small start script to upstream's pinned image and changes nothing in the app.
 - **Premium is optional:** upstream sells a live model catalog. Free installs get a monthly snapshot of it and need nothing else.
 
 ## Why Deploy FreeLLMAPI on Railway?

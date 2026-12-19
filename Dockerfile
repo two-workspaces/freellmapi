@@ -1,1 +1,3 @@
-FROM ghcr.io/tashfeenahmed/freellmapi:v0.16.75
+FROM ghcr.io/tashfeenahmed/freellmapi:v0.16.78
+COPY railway-start.mjs /app/railway-start.mjs
+CMD ["node", "/app/railway-start.mjs"]
